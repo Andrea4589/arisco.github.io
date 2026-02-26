@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sorprise</title>
+    <link rel="stylesheet" href="Styles.css">
+    <style>
+        body {
+            background-color: #F4C2C2;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            color: #5D5D5D;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .header-container {
+            width: 100%;
+            padding: 50px 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            margin: 0 0 15px 0;
+        }
+         
+        #countdown {
+            display: flex;
+            gap: 15px;
+            text-align: center;
+        }
+
+        .time-segment {
+            background: rgba(255, 255, 255, 0.5);
+            padding: 10px 20px;
+            border-radius: 12px;
+            min-width: 70px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .number {
+            display: block;
+            font-size: 2rem;
+            font-weight: bold;
+        }
+
+        .label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .content {
+            padding: 40px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div id="countdown">
+        <div class="time-segment">
+            <span class="number" id="days">00</span>
+            <span class="label">Días</span>
+        </div>
+        <div class="time-segment">
+            <span class="number" id="hours">00</span>
+            <span class="label">Hs</span>
+        </div>
+        <div class="time-segment">
+            <span class="number" id="minutes">00</span>
+            <span class="label">Min</span>
+        </div>
+        <div class="time-segment">
+            <span class="number" id="seconds">00</span>
+            <span class="label">Seg</span>
+        </div>
+    </div>
+
+    <div class="countdown-wrapper">
+      <div class="confetti-container">
+        <div class="confetti"></div>
+        <div class="confetti"></div>
+        <div class="confetti"></div>
+        <div class="confetti"></div>
+        <div class="confetti"></div>
+        <div class="confetti"></div>
+        <div class="confetti"></div>
+        <div class="confetti"></div>
+        <div class="confetti"></div>
+        <div class="confetti"></div>
+        <div class="confetti"></div>
+        <div class="confetti"></div>
+        <div class="confetti"></div>
+        <div class="confetti"></div>
+        <div class="confetti"></div>
+        <div class="confetti"></div>
+        <div class="confetti"></div>
+        <div class="confetti"></div>
+        <div class="confetti"></div>
+        <div class="confetti"></div>
+        <div class="confetti"></div>
+        <div class="confetti"></div>
+        <div class="confetti"></div>
+        <div class="confetti"></div>
+        <div class="confetti"></div>
+        <div class="confetti"></div>
+        <div class="confetti"></div>
+        <div class="confetti"></div>
+        <div class="confetti"></div>
+        <div class="confetti"></div>
+        <div class="confetti"></div>
+        <div class="confetti"></div>
+        <div class="confetti"></div>
+        <div class="confetti"></div>
+        <div class="confetti"></div>
+        <div class="confetti"></div>
+        <div class="confetti"></div>
+        <div class="confetti"></div>
+        <div class="confetti"></div>
+    </div>
+    
+    <div class="envelope-wrapper">
+            <div class="envelope">
+                <div class="envelope-top"></div>
+                <div class="envelope-front">
+                    <div class="letter-content">
+                        <h2>¡Feliz Cumpleaños!</h2>
+                        <div class="image-gallery">
+                            <img src="Draco.jpg" alt="Draco JPN" class="letter-image">
+                            <img src="V.webp" alt="V JPN" class="letter-image">
+                        </div>
+                        <p class="message-text">
+                            Hoy comienza un nuevo capítulo lleno de posibilidades. Que nunca dudes de la fuerza que llevas dentro ni de la luz que irradias sin darte cuenta.
+
+                            Sigue creyendo en ti, incluso cuando el camino se ponga difícil.
+                            Lo que sueñas es posible, porque tú eres capaz de hacerlo realidad. ✨
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        const targetDate = new Date("February 26, 2026 00:00:00").getTime();
+
+        const updateCountdown = setInterval(function() {
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById("days").innerHTML = days;
+            document.getElementById("hours").innerHTML = hours;
+            document.getElementById("minutes").innerHTML = minutes;
+            document.getElementById("seconds").innerHTML = seconds;
+
+            if (distance < 0) {
+                clearInterval(updateCountdown);
+                document.getElementById("countdown").innerHTML = "<h2>¡Llegó el gran día!</h2>";
+            }
+        }, 1000);
+
+        const Target_date = new Date("February 26, 2026 00:00:00").getTime();
+        const Count_down_wrapper = document.querySelector(".countdown-wrapper"); // corregido
+        const Envelope_container = document.querySelector(".envelope-container"); // corregido
+        Envelope_container.style.display = "none";
+
+        const Up_date_countdown = setInterval(function() {
+            const Now = new Date().getTime();
+            const Distance = Target_date - Now;
+
+            if (Distance < 0) {
+                clearInterval(Up_date_countdown);
+                Count_down_wrapper.style.display = "none";
+                Envelope_container.style.display = "flex";
+                Envelope_container.classList.add("open");
+            }
+        }, 1000);
+    </script>
+</body>
+</html>
